@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARLIGHT SURVEY — Deep Space Exploration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <!-- Top HUD bar -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <span class="hud-title">STARLIGHT SURVEY</span>
+      <span class="hud-ship">SV ASTRA &middot; <span id="hud-sector">SECTOR HELIOS</span></span>
+    </div>
+    <div class="hud-mid">
+      <span class="chip" title="Fuel">FUEL <b id="hud-fuel">100</b></span>
+      <span class="chip" title="Titanium">TI <b id="hud-ti">0</b></span>
+      <span class="chip" title="Water ice">ICE <b id="hud-ice">0</b></span>
+      <span class="chip" title="Helium-3">HE-3 <b id="hud-he3">0</b></span>
+      <span class="chip" title="Exotic matter">EXO <b id="hud-exo">0</b></span>
+      <span class="chip gold" title="Credits">CR <b id="hud-cr">0</b></span>
+    </div>
+    <div class="hud-right">
+      <span class="chip">SURVEYED <b id="hud-survey">0/6</b></span>
+      <span class="chip">TIME <b id="hud-time">00:00</b></span>
+    </div>
+  </div>
+
+  <!-- Fuel / hull bars -->
+  <div id="bars" class="hidden">
+    <div class="bar-row"><span class="bar-label">FUEL</span><div class="bar"><div id="bar-fuel" class="bar-fill fuel"></div></div></div>
+    <div class="bar-row"><span class="bar-label">HULL</span><div class="bar"><div id="bar-hull" class="bar-fill hull"></div></div></div>
+  </div>
+
+  <!-- Discovery log -->
+  <div id="log-panel" class="hidden">
+    <div class="log-head">DISCOVERY LOG</div>
+    <ul id="log"></ul>
+  </div>
+
+  <!-- Target + scan controls -->
+  <div id="controls" class="hidden">
+    <div id="target-info">NO TARGET &mdash; click a planet or open space to set course</div>
+    <button id="scan-btn" disabled>SCAN [E]</button>
+  </div>
+
+  <div id="hint" class="hidden">WASD / ARROWS thrust &nbsp;&middot;&nbsp; CLICK set course &nbsp;&middot;&nbsp; E scan &nbsp;&middot;&nbsp; SPACE brake &nbsp;&middot;&nbsp; P pause &nbsp;&middot;&nbsp; M sound</div>
+
+  <!-- Center overlay: title / pause / win / game over -->
+  <div id="overlay">
+    <div id="overlay-card">
+      <div class="ov-kicker">DEEP SPACE SURVEY MISSION</div>
+      <h1 id="ov-title">STARLIGHT<br>SURVEY</h1>
+      <p id="ov-text">Pilot the survey vessel <b>SV Astra</b> across the Helios sector. Scan all <b>6 planets</b>, harvest their resources, dodge the asteroid belt &mdash; then return to <b>Sol Gate station</b> to complete the mission.</p>
+      <div id="ov-stats" class="hidden"></div>
+      <button id="ov-btn">LAUNCH MISSION</button>
+      <div class="ov-keys">WASD / ARROWS &mdash; thrust &nbsp;&middot;&nbsp; CLICK &mdash; autopilot course &nbsp;&middot;&nbsp; E &mdash; scan planet &nbsp;&middot;&nbsp; SPACE &mdash; brake</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
